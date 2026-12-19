@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garimpo Tech · achados testados</title>
+<meta name="description" content="Os achados de tecnologia que eu testei nos vídeos. Busque pelo número do vídeo e vá direto à oferta.">
+<meta property="og:title" content="Garimpo Tech · achados testados">
+<meta property="og:description" content="Busque pelo número que aparece no vídeo e vá direto à oferta.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<style>
+  :root{
+    --bg:#0f1115; --surface:#181b22; --surface2:#20242d; --line:#2a2f3a;
+    --text:#eef0f4; --muted:#9aa1ae; --accent:#ffb020; --accent-ink:#1a1200;
+    --shopee:#ee4d2d; --ml:#ffe600; --ml-ink:#2d3277; --ok:#2ecc8f;
+    --radius:16px; --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  [data-theme="light"]{
+    --bg:#f5f3ee; --surface:#ffffff; --surface2:#f0ede6; --line:#e2ddd2;
+    --text:#1b1d22; --muted:#666c78; --shadow:0 6px 20px rgba(40,30,10,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;min-height:100vh;transition:background .25s,color .25s}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+
+  /* Cabeçalho */
+  .top{display:flex;justify-content:flex-end}
+  .icon-btn{background:var(--surface);border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center}
+  .profile{text-align:center;margin-top:-8px}
+  .avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,var(--accent),#ff7a1a);box-shadow:var(--shadow);overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .profile h1{font-size:1.5rem;letter-spacing:-.01em}
+  .profile .handle{color:var(--muted);font-size:.95rem}
+  .profile .bio{margin:10px auto 0;max-width:460px;color:var(--muted)}
+  .socials{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .socials a{display:flex;align-items:center;gap:8px;text-decoration:none;background:var(--surface);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:600;font-size:.9rem;transition:transform .15s,border-color .15s}
+  .socials a:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .socials svg{width:18px;height:18px;fill:currentColor}
+
+  /* Busca por número */
+  .finder{margin:26px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .finder label{display:block;font-weight:700;margin-bottom:8px}
+  .finder label span{color:var(--accent)}
+  .search{position:relative}
+  .search input{width:100%;font:inherit;font-size:1rem;padding:13px 44px 13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);outline:none}
+  .search input:focus{border-color:var(--accent)}
+  .search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;display:none}
+  .hint{color:var(--muted);font-size:.82rem;margin-top:8px}
+
+  /* Filtros */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+  .chip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 12px;color:var(--muted);font-size:.86rem}
+  .row select{font:inherit;font-size:.86rem;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+
+  /* Destaque */
+  .featured{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:linear-gradient(135deg,rgba(255,176,32,.16),rgba(255,122,26,.06));border:1px solid rgba(255,176,32,.45);border-radius:var(--radius);padding:14px;margin-bottom:18px}
+  .featured .tag{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.72rem;padding:3px 9px;border-radius:999px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+  .featured h2{font-size:1.1rem;margin-bottom:4px}
+  @media(max-width:480px){.featured{grid-template-columns:1fr}.featured .thumb{aspect-ratio:16/10}}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+  .card.flash{animation:flash 1.6s ease 2}
+  @keyframes flash{50%{box-shadow:0 0 0 4px var(--accent)}}
+  .thumb{aspect-ratio:1/1;background:var(--surface2);display:grid;place-items:center;font-size:56px;overflow:hidden;border-radius:12px}
+  .card .thumb{border-radius:0}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .num{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.75);color:#fff;font-weight:800;font-size:.8rem;padding:4px 9px;border-radius:8px}
+  .badges{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+  .badge{font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:7px;text-transform:uppercase;letter-spacing:.03em}
+  .b-off{background:var(--ok);color:#03160e}
+  .b-new{background:#7c5cff;color:#fff}
+  .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .store{font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:6px;align-self:flex-start}
+  .s-shopee{background:var(--shopee);color:#fff}
+  .s-ml{background:var(--ml);color:var(--ml-ink)}
+  .s-outra{background:var(--surface2);color:var(--muted)}
+  .title{font-weight:700;font-size:.98rem}
+  .note{color:var(--muted);font-size:.84rem}
+  .price{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:4px}
+  .price strong{font-size:1.2rem}
+  .price s{color:var(--muted);font-size:.85rem}
+  .actions{display:flex;gap:8px;margin-top:6px}
+  .go{flex:1;text-align:center;text-decoration:none;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:11px 12px;border-radius:11px;transition:filter .15s}
+  .go:hover{filter:brightness(1.08)}
+  .share{width:44px;border-radius:11px;border:1px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer;font-size:17px}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px;display:none}
+
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.8rem}
+  footer p+p{margin-top:6px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .totop{position:fixed;right:16px;bottom:16px;display:none}
+</style>
+</head>
+<body>
+
+<script>
+/* =========================================================
+   ✏️  EDITE SÓ ESTA PARTE
+   - numero: o número que você fala/mostra no vídeo ("produto 12 na bio")
+   - loja: "shopee", "ml" ou "outra"
+   - imagem: link da foto (ou deixe "" para usar o emoji)
+   - preco / precoAntigo: só números (ex.: 89.90). Deixe null se não quiser mostrar
+   - adicionado: data em que entrou (AAAA-MM-DD) → mostra selo "Novo" por 7 dias
+   - destaque: true em UM produto para ele aparecer no topo
+   ========================================================= */
+const PERFIL = {
+  nome: "Garimpo Tech",
+  usuario: "@garimpotech19",
+  bio: "Eu testo os achados baratos de tecnologia pra você não cair em cilada. Viu no vídeo? Digite o número abaixo.",
+  foto: "",              // link da sua foto de perfil; vazio = emoji
+  emoji: "📦",
+  instagram: "https://instagram.com/garimpotech19",
+  tiktok: "https://tiktok.com/@garimpotech19"
+};
+
+const PRODUTOS = [
+  { numero: 1, nome: "Produto 1", nota: "", categoria: "", loja: "shopee", link: "https://s.shopee.com.br/W8o1Ro2V4?share_channel_code=1", imagem: "", emoji: "", preco: null, precoAntigo: null, adicionado: "2026-12-19" },
+  { numero: 2, nome: "Produto 2", nota: "", categoria: "", loja: "shopee", link: "https://s.shopee.com.br/907YodnkqV?share_channel_code=1", imagem: "", emoji: "", preco: null, precoAntigo: null, adicionado: "2026-12-19" }
+];
+/* ================== FIM DA PARTE EDITÁVEL ================== */
+</script>
+
+<div class="wrap">
+  <div class="top"><button class="icon-btn" id="theme" aria-label="Mudar tema">🌙</button></div>
+
+  <header class="profile">
+    <div class="avatar" id="avatar"></div>
+    <h1 id="pNome"></h1>
+    <div class="handle" id="pUser"></div>
+    <p class="bio" id="pBio"></p>
+    <nav class="socials" id="socials"></nav>
+  </header>
+
+  <section class="finder">
+    <label for="q">Viu no vídeo? Digite o <span>número</span> ou o nome</label>
+    <div class="search">
+      <input id="q" type="search" inputmode="search" placeholder="Ex.: 12 ou fone" autocomplete="off">
+      <button class="clear" id="clear" aria-label="Limpar">×</button>
+    </div>
+    <p class="hint">Dica: o número aparece no canto do vídeo e no card do produto.</p>
+  </section>
+
+  <div class="chips" id="chips"></div>
+  <div class="row">
+    <span id="count"></span>
+    <select id="sort" aria-label="Ordenar">
+      <option value="novos">Mais recentes</option>
+      <option value="desconto">Maior desconto</option>
+      <option value="menor">Menor preço</option>
+      <option value="numero">Por número</option>
+    </select>
+  </div>
+
+  <div id="featured"></div>
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty">Nada encontrado. Confira o número no vídeo ou tente outro nome.</p>
+
+  <footer>
+    <p>Alguns links são de afiliado: se você comprar por eles, eu ganho uma pequena comissão e você não paga nada a mais.</p>
+    <p>Preços e estoque podem mudar na loja. Confira antes de finalizar a compra.</p>
+  </footer>
+</div>
+
+<button class="icon-btn totop" id="totop" aria-label="Voltar ao topo">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  const norm = s => (s||"").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const esc = s => (s||"").toString().replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const LOJAS = {shopee:["Shopee","s-shopee"], ml:["Mercado Livre","s-ml"], outra:["Loja","s-outra"]};
+  const hoje = new Date();
+  const off = p => (p.preco && p.precoAntigo && p.precoAntigo > p.preco) ? Math.round((1 - p.preco/p.precoAntigo)*100) : 0;
+  const novo = p => p.adicionado && (hoje - new Date(p.adicionado+"T00:00:00")) / 864e5 <= 7;
+
+  /* Tema */
+  const store = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}} };
+  const applyTheme = t => { document.documentElement.dataset.theme = t; $("#theme").textContent = t==="light"?"🌙":"☀️"; };
+  applyTheme(store.get("tema") || (matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
+  $("#theme").onclick = () => { const t = document.documentElement.dataset.theme==="light"?"dark":"light"; applyTheme(t); store.set("tema",t); };
+
+  /* Perfil */
+  $("#avatar").innerHTML = PERFIL.foto ? `<img src="${esc(PERFIL.foto)}" alt="">` : PERFIL.emoji;
+  $("#pNome").textContent = PERFIL.nome;
+  $("#pUser").textContent = PERFIL.usuario;
+  $("#pBio").textContent = PERFIL.bio;
+  const ico = {
+    instagram:'<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>',
+    tiktok:'<svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>'
+  };
+  $("#socials").innerHTML = ["instagram","tiktok"].filter(k=>PERFIL[k]).map(k =>
+    `<a href="${esc(PERFIL[k])}" target="_blank" rel="noopener">${ico[k]}${k==="tiktok"?"TikTok":"Instagram"}</a>`).join("");
+
+  /* Estado */
+  let cat = "Todos", loja = "todas", q = "";
+  const cats = ["Todos", ...new Set(PRODUTOS.map(p=>p.categoria).filter(Boolean))];
+  const lojasUsadas = [...new Set(PRODUTOS.map(p=>p.loja))];
+
+  function renderChips(){
+    const lojaChips = lojasUsadas.length > 1 ? lojasUsadas.map(l =>
+      `<button class="chip ${loja===l?"active":""}" data-loja="${l}">${(LOJAS[l]||LOJAS.outra)[0]}</button>`).join("") : "";
+    $("#chips").innerHTML = cats.map(c => `<button class="chip ${cat===c?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("") + lojaChips;
+  }
+  $("#chips").onclick = e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    if (b.dataset.cat) cat = b.dataset.cat;
+    if (b.dataset.loja) loja = (loja===b.dataset.loja) ? "todas" : b.dataset.loja;
+    renderChips(); render();
+  };
+
+  function thumb(p){
+    return `<div class="thumb">${p.imagem ? `<img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy" onerror="this.replaceWith('${p.emoji||"🛒"}')">` : (p.emoji||"🛒")}</div>`;
+  }
+  function priceHTML(p){
+    if (!p.preco) return "";
+    return `<div class="price"><strong>${brl(p.preco)}</strong>${p.precoAntigo && p.precoAntigo>p.preco ? `<s>${brl(p.precoAntigo)}</s>` : ""}</div>`;
+  }
+  function card(p){
+    const [lojaNome, lojaCls] = LOJAS[p.loja] || LOJAS.outra;
+    const d = off(p);
+    return `<article class="card" id="p${p.numero}">
+      ${thumb(p)}
+      <span class="num">#${p.numero}</span>
+      <div class="badges">${d?`<span class="badge b-off">-${d}%</span>`:""}${novo(p)?`<span class="badge b-new">Novo</span>`:""}</div>
+      <div class="body">
+        <span class="store ${lojaCls}">${lojaNome}</span>
+        <div class="title">${esc(p.nome)}</div>
+        ${p.nota?`<div class="note">${esc(p.nota)}</div>`:""}
+        ${priceHTML(p)}
+        <div class="actions">
+          <a class="go" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">Ver oferta →</a>
+          <button class="share" data-n="${p.numero}" aria-label="Compartilhar">↗</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function render(){
+    const t = norm(q).trim().replace(/^#/,"");
+    let list = PRODUTOS.filter(p =>
+      (cat==="Todos" || p.categoria===cat) &&
+      (loja==="todas" || p.loja===loja) &&
+      (!t || (/^\d+$/.test(t) ? String(p.numero)===t : norm(p.nome+" "+p.categoria+" "+(p.nota||"")).includes(t)))
+    );
+    const s = $("#sort").value;
+    list.sort((a,b)=> s==="desconto" ? off(b)-off(a)
+      : s==="menor" ? (a.preco||1e9)-(b.preco||1e9)
+      : s==="numero" ? a.numero-b.numero
+      : (b.adicionado||"").localeCompare(a.adicionado||"") || b.numero-a.numero);
+
+    const f = PRODUTOS.find(p=>p.destaque);
+    const showF = f && !t && cat==="Todos" && loja==="todas";
+    $("#featured").innerHTML = showF ? `<div class="featured">${thumb(f)}<div>
+        <span class="tag">⭐ Achado da semana · #${f.numero}</span>
+        <h2>${esc(f.nome)}</h2>${f.nota?`<div class="note">${esc(f.nota)}</div>`:""}
+        ${priceHTML(f)}
+        <div class="actions"><a class="go" href="${esc(f.link)}" target="_blank" rel="sponsored noopener">Ver oferta →</a>
+        <button class="share" data-n="${f.numero}" aria-label="Compartilhar">↗</button></div></div></div>` : "";
+    if (showF) list = list.filter(p=>p!==f);
+
+    $("#grid").innerHTML = list.map(card).join("");
+    const total = list.length + (showF?1:0);
+    $("#count").textContent = total + (total===1?" produto":" produtos");
+    $("#empty").style.display = total ? "none" : "block";
+    $("#clear").style.display = q ? "block" : "none";
+  }
+
+  /* Busca */
+  $("#q").addEventListener("input", e => { q = e.target.value; render(); });
+  $("#clear").onclick = () => { q=""; $("#q").value=""; render(); $("#q").focus(); };
+  $("#sort").onchange = render;
+
+  /* Compartilhar: gera link direto pro produto (site.com/#12) */
+  function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2000); }
+  document.addEventListener("click", async e => {
+    const b = e.target.closest(".share"); if(!b) return;
+    const p = PRODUTOS.find(x=>String(x.numero)===b.dataset.n);
+    const url = location.href.split("#")[0] + "#" + p.numero;
+    if (navigator.share) { try { await navigator.share({title:p.nome, text:`Achei isso no ${PERFIL.usuario}:`, url}); } catch(_){} return; }
+    try { await navigator.clipboard.writeText(url); toast("Link copiado!"); } catch(_) { prompt("Copie o link:", url); }
+  });
+
+  /* Abrir direto num produto: site.com/#12 */
+  function fromHash(){
+    const n = location.hash.replace(/\D/g,""); if(!n) return;
+    if (PRODUTOS.some(p=>String(p.numero)===n)) {
+      q = n; $("#q").value = n; cat="Todos"; loja="todas"; renderChips(); render();
+      const el = document.getElementById("p"+n);
+      if (el) { el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.add("flash"); }
+    }
+  }
+  window.addEventListener("hashchange", fromHash);
+
+  /* Voltar ao topo */
+  window.addEventListener("scroll", () => { $("#totop").style.display = scrollY>600 ? "grid" : "none"; }, {passive:true});
+  $("#totop").onclick = () => scrollTo({top:0});
+
+  renderChips(); render(); fromHash();
+})();
+</script>
+</body>
+</html>
